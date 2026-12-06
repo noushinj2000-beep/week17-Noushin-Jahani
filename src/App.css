@@ -1,0 +1,294 @@
+
+
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+}
+
+
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Vazirmatn", sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.app {
+  max-width: 900px;
+  width: calc(100% - 30px);
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  direction: rtl;
+  text-align: right;
+}
+
+h1,
+h2,
+p {
+  direction: rtl;
+  text-align: right;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+h2 {
+  color: #34495e;
+  margin-bottom: 20px;
+}
+
+
+
+
+.contact-form-card,
+.contact-list-card {
+  width: 60%;
+  min-width: 320px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  direction: rtl;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  direction: rtl;
+  text-align: right;
+  background-color: #fff;
+}
+
+input:not([type="checkbox"]):focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 4px rgba(52, 152, 219, 0.3);
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+
+
+
+.search-bar {
+  display: block;
+  width: 100%;
+  margin: 20px 0;
+}
+
+
+
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.contact-item-wrapper {
+  width: 100%;
+}
+
+
+
+
+.contact-row {
+  direction: rtl;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.contact-info {
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-info p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+
+
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: #3498db;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.contact-actions button:first-child {
+  background-color: #e74c3c;
+}
+
+.contact-actions button:first-child:hover {
+  background-color: #c0392b;
+}
+
+
+
+.modal {
+position: relative;
+z-index: 1001;
+  width: 350px;
+  max-width: calc(100% - 30px);
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  direction: rtl;
+  text-align: right;
+  z-index: 1001;
+}
+
+.modal p {
+  margin-top: 0;
+  margin-bottom: 18px;
+  line-height: 1.8;
+  color: #34495e;
+}
+
+.modal button {
+  margin-left: 8px;
+}
+
+.modal button:first-of-type {
+  background-color: #e74c3c;
+}
+
+.modal button:first-of-type:hover {
+  background-color: #c0392b;
+}
+
+.modal button:last-of-type {
+  background-color: #7f8c8d;
+}
+
+.modal button:last-of-type:hover {
+  background-color: #636e72;
+}
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+
+
+
+@media (max-width: 600px) {
+  .app {
+    margin: 15px auto;
+    padding: 20px;
+  }
+
+  .contact-form-card,
+  .contact-list-card {
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+  }
+
+  .contact-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .contact-info {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .contact-actions {
+    flex-wrap: wrap;
+  }
+
+  button {
+    padding: 9px 14px;
+  }
+}
