@@ -1,9 +1,9 @@
 import "./App.css";
-import useContacts from "./hooks/useContacts";
+
 import ContactForm from "./components/ContactForm";
 import ContactList from "./components/ContactList";
 function App() {
-  const { contacts } = useContacts();
+ 
 
   return (
   <div>

@@ -1,7 +1,8 @@
-import { createContext, useReducer, useState, useEffect } from "react";
+import { useReducer, useState, useEffect } from "react";
+import { ContactContext } from "./contactContextValue";
 
 import contactReducer from "../reducers/contactReducer";
-export const ContactContext = createContext();
+
 
 export function ContactProvider({ children }) {
  const [contacts, dispatch] = useReducer(

@@ -1,60 +1,61 @@
 import { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import contactSchema from "../validation/contactSchema";
 import useContacts from "../hooks/useContacts";
-
+import FormInput from "./FormInput";
 function ContactForm() {
-    const [formData, setFormData] = useState({
-        name: "",
-        lastName: "",
-        email: "",
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+        reset,
+    } = useForm({
+        resolver: yupResolver(contactSchema),
     });
-    const [editingId, setEditingId] = useState(null);
+
+   
     const { contacts, dispatch, editingContact, setEditingContact } = useContacts();
+    const editingId = editingContact?.id ?? null;
+    const [pendingData, setPendingData] = useState(null);
     useEffect(() => {
         if (editingContact) {
-            setFormData({
+            reset({
                 name: editingContact.name,
                 lastName: editingContact.lastName,
                 email: editingContact.email,
             });
 
-            setEditingId(editingContact.id);
-            setEditingContact(null);
+          
+            
         }
-    }, [editingContact, setEditingContact]);
+    }, [editingContact,  reset]);
     const [showSubmitModal, setShowSubmitModal] = useState(false);
-    function handleChange(event) {
-        const { name, value } = event.target;
 
-        setFormData({
-            ...formData,
-            [name]: value,
-        });
-    }
-    function isDuplicateEmail() {
-    return contacts.some(contact =>
-        contact.email.toLowerCase() === formData.email.trim().toLowerCase() &&
-        contact.id !== editingId
-    );
-}
-
-    function handleSubmit(event) {
-    event.preventDefault();
-
-    if (isDuplicateEmail()) {
-        alert("این ایمیل قبلاً ثبت شده است.");
-        return;
+    function isDuplicateEmail(email) {
+        return contacts.some(contact =>
+            contact.email.toLowerCase() === email.trim().toLowerCase() &&
+            contact.id !== editingId
+        );
     }
 
-    setShowSubmitModal(true);
-}
+    function handleFormSubmit(data) {
+        if (isDuplicateEmail(data.email)) {
+            alert("این ایمیل قبلاً ثبت شده است.");
+            return;
+        }
+
+        setPendingData(data);
+        setShowSubmitModal(true);
+    }
 
     function confirmSubmit() {
-       
-            const cleanFormData = {
-    ...formData,
-    email: formData.email.trim().toLowerCase(),
-};
- if (editingId !== null) {
+        const cleanFormData = {
+            ...pendingData,
+            email: pendingData.email.trim().toLowerCase(),
+        };
+
+        if (editingId !== null) {
             dispatch({
                 type: "EDIT_CONTACT",
                 payload: {
@@ -71,48 +72,40 @@ function ContactForm() {
                 },
             });
         }
-
-        setFormData({
+setEditingContact(null);
+        reset({
             name: "",
             lastName: "",
             email: "",
         });
 
-        setEditingId(null);
+        setPendingData(null);
+       
         setShowSubmitModal(false);
     }
     return (
         <div className="contact-form-card">
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit(handleFormSubmit)}>
                 <h2>{editingId !== null ? "Edit Contact" : "Add Contact"}</h2>
 
-                <input
+                <FormInput
                     type="text"
-                    name="name"
                     placeholder="نام"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
+                    register={register("name")}
+                    error={errors.name?.message}
                 />
-
-                <input
+                <FormInput
                     type="text"
-                    name="lastName"
                     placeholder="نام خانوادگی"
-                    value={formData.lastName}
-                    onChange={handleChange}
-                    required
+                    register={register("lastName")}
+                    error={errors.lastName?.message}
                 />
-
-                <input
+                <FormInput
                     type="email"
-                    name="email"
                     placeholder="Email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
+                    register={register("email")}
+                    error={errors.email?.message}
                 />
-
                 <button type="submit">
                     {editingId !== null ? "به روز رسانی مخاطب" : "اضافه کردن مخاطب"}
                 </button>

@@ -1,16 +1,69 @@
-# React + Vite
+# Contact Management App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based contact management application with reusable form components and form validation.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add new contacts
+- Edit contacts
+- Delete contacts
+- Search contacts
+- Select and delete multiple contacts
+- Prevent duplicate email addresses
+- Form validation with custom error messages
+- Confirmation modal
+- Reusable form components
+- Persian RTL interface
 
-## React Compiler
+## Technologies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- Context API
+- useReducer
+- React Hook Form
+- Yup
+- @hookform/resolvers
+- CSS
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+src/
+├── components/
+│   ├── ContactForm.jsx
+│   ├── ContactList.jsx
+│   ├── ContactItem.jsx
+│   └── FormInput.jsx
+├── validation/
+│   └── contactSchema.js
+└── App.jsx
+```
+
+## Installation
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
+
+```bash
+npm run dev
+```
+
+Build the project:
+
+```bash
+npm run build
+```
+
+## Form Validation
+
+React Hook Form manages form state and Yup validates user input.
+
+The validation schema is located in `src/validation/contactSchema.js`.
+
+Reusable input fields are implemented in `src/components/FormInput.jsx`.
